@@ -1,0 +1,119 @@
+{% include "header.html" %}
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+                <div class="d-flex justify-content-center">
+                    <div class="text-center">
+                        <h1 class="mx-auto my-0">
+                            Detect Hate
+                        </h1>
+                        <h1 class="mx-auto my-0">
+                            Protect Communities
+                        </h1>
+                        <h2 class="text-white-50 mx-auto mt-2 mb-5">SafeSpeak uses machine learning to sort text into hate speech, offensive language, or neither in real time helping students,educators,and communities build healthier digital conversations.</h2>
+                        <div class="hero-buttons">
+                            <a href="{{url_for('demo')}}" class="btn-primary">
+                                Try Demo →
+                            </a>
+                        
+                            <a href="{{ url_for('how_it_works') }}" class="btn-secondary">
+                                Learn How It Works
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--About Section-->
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="about-card">
+                    <span class="about-badge">ABOUT SAFESPEAK</span>
+
+                    <h2>Building Safer Digital Communities with AI</h2>
+
+                    <p>
+                        SafeSpeak is an AI-powered hate speech detection platform designed
+                        to help students, educators, researchers, and online communities
+                        identify harmful language in real time. By leveraging machine
+                        learning and natural language processing, SafeSpeak promotes
+                        healthier conversations and more inclusive digital spaces.
+                    </p>
+
+                    <div class="about-stats">
+                        <div>
+                            <h3>AI</h3>
+                            <span>Powered Detection</span>
+                        </div>
+
+                        <div>
+                            <h3>Real-Time</h3>
+                            <span>Analysis</span>
+                        </div>
+
+                        <div>
+                            <h3>Safe</h3>
+                            <span>Digital Spaces</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--How Section-->
+        <section class="how-section" id="how">
+            <div class="how-inner">
+              <div class="section-heading reveal visible how-header">
+                <h2>How SafeSpeak Works</h2>
+              </div>
+              <div class="steps-grid">
+                <div class="step reveal visible">
+                  <div class="step-num">01</div>
+                  <h3>Enter your text</h3>
+                  <p>Paste any sentence, comment, social media post, or message
+                    into the text box for analysis.</p>
+                </div>
+                <div class="step reveal visible" style="transition-delay:0.1s">
+                  <div class="step-num">02</div>
+                  <h3>BERTweet Analyzes the Content</h3>
+                  <p> A BERTweet model, a BERT model pretrained on tweets and fine-tuned on
+                    a labelled Twitter dataset, reads the text in context and scores it
+                    as hateful, offensive, or neither.</p>
+                </div>
+                <div class="step reveal visible" style="transition-delay:0.2s">
+                  <div class="step-num">03</div>
+                  <h3>Instant Prediction</h3>
+                  <p>SafeSpeak classifies the input as <strong>Hate Speech</strong>,
+                    <strong>Offensive Language</strong>, or <strong>Neither</strong> and
+                    shows a probability bar for every class.</p>
+                </div>
+                <div class="step reveal visible" style="transition-delay:0.3s">
+                  <div class="step-num">04</div>
+                  <h3>Interpret the Results</h3>
+                  <p>Use the insights for research, classroom discussions, or platform moderation — the choice is yours.</p>
+                </div>
+              </div>
+            </div>
+        </section>
+      <section class="signup-section" id="explore">
+    <div class="signup-content">
+        <div class="signup-icon">
+            💻
+        </div>
+
+        <h2>Explore the Code</h2>
+
+        <p>
+            Curious about how SafeSpeak works? Explore the source code to see
+            how a fine-tuned BERTweet classifier, Flask backend, and responsive frontend
+            come together to deliver real-time hate speech detection.
+        </p>
+
+        <a href="https://github.com/bhavyaprojecthub/SafeSpeak-AI"
+           target="_blank"
+           class="btn-primary">
+            Explore Code →
+        </a>
+    </div>
+</section>
+{% include "footer.html" %}

@@ -1,0 +1,4 @@
+multiclass/
+__pycache__/
+*.pyc
+model/safespeak_best/
