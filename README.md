@@ -1,55 +1,24 @@
-# Human Activity Recognition — Android
+# SafeSpeak: multi-class hate speech detection
 
-An Android app that classifies human motion — walking, standing, climbing up,
-and climbing down — in real time, using only the phone's built-in motion
-sensors. All inference runs entirely on-device.
+Classifies text as **Hate Speech**, **Offensive Language**, or **Neither** (neutral). It uses a fine-tuned **BERTweet** (`vinai/bertweet-base`) model behind a Flask web app. The dataset is the labelled Twitter data in `training/labeled_data.csv` (24,783 tweets; `class` 0 = hate, 1 = offensive, 2 = neither).
 
-## Demo
+## Results (20% held-out test set, 4,957 tweets)
+| Model | Accuracy | Macro F1 | Hate F1 |
+|---|---|---|---|
+| TF-IDF + logistic regression (light fallback) | 88.9% | 0.75 | 0.44 |
+| **Fine-tuned BERTweet** | **91.85%** | **0.79** | **0.505** |
 
-[Screen recording or GIF here]
+BERTweet per class: hate 0.50 / offensive 0.95 / neither 0.915 F1. Labellers disagreed on many tweets, so roughly 92-93% is a practical ceiling for this dataset.
 
-## How it works
+## Run locally
+    python -m venv multiclass
+    multiclass\Scripts\activate          # Windows (Mac/Linux: source multiclass/bin/activate)
+    pip install -r requirements-bert.txt
+    python app.py                        # http://127.0.0.1:5000
 
-1. **Sensor input** — reads `TYPE_LINEAR_ACCELERATION` from the phone's
-   accelerometer (gravity-compensated motion data) via Android's Sensor API
-2. **Windowing** — buffers readings into fixed-size time windows to capture
-   motion patterns over time, not just single instants
-3. **Model inference** — a 1D CNN (trained in PyTorch, deployed with PyTorch
-   Mobile) classifies each window into an activity
-4. **Rule-based correction** — a lightweight post-processing layer smooths
-   predictions and corrects edge cases using motion-magnitude heuristics
-5. **UI** — Jetpack Compose displays the live predicted activity, confidence,
-   and duration
+The trained model is not stored in this repository (about 500 MB). Put it in `model/safespeak_best/` (`config.json`, `model.safetensors`, tokenizer files). If that folder is missing, the app falls back to the light model in `model/model.json`, which needs only `requirements.txt`.
 
-## Tech stack
-
-- **Language:** Kotlin
-- **UI:** Jetpack Compose
-- **ML runtime:** PyTorch Mobile (Lite Interpreter)
-- **Model:** 1D CNN (Conv1d + BatchNorm + ReLU + MaxPool blocks), trained in
-  PyTorch and exported via TorchScript
-- **Sensors:** Android Sensor API (`SensorManager`, `TYPE_LINEAR_ACCELERATION`)
-
-## Architecture
-
-```
-Phone sensors → sliding window buffer → CNN (PyTorch Mobile) →
-rule-based correction → Jetpack Compose UI
-```
-
-## Setup / running it
-
-1. Clone the repo
-2. Open in Android Studio
-3. Run on a physical device (sensors won't work properly in the emulator)
-
-## Notes / limitations
-
-- [Fill in once confirmed: dataset used for training, if known]
-- No gyroscope data is currently used in inference, despite space reserved
-  for it in the feature vector
-
-## What I'd improve next
-
-- Incorporate gyroscope data into the feature vector
-- Replace hand-tuned motion thresholds with a learned smoothing approach
+## Train
+- `training/bert_multiclass.ipynb` is the 3-class BERT notebook adapted from the original binary one.
+- The BERTweet model was fine-tuned on a Colab GPU (about 10 minutes) using a notebook that loads `labeled_data.csv`, with the same 80/20 split as the light model.
+- `training/train_multiclass.py` retrains the light model.
